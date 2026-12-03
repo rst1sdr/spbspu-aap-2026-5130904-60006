@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - belova.arina/P3
   pull_request:
   workflow_dispatch:
     inputs:
@@ -17,7 +18,7 @@ on:
         description: 'Skip optional cg check, run and not affect the result, run and affect the result'
 
 env:
-  BASE_BRANCH: origin/${{ github.event.pull_request.base.ref }}
+  BASE_BRANCH: origin/${{ github.event.pull_request.base.ref || 'master' }}
 
 jobs:
   branch:
