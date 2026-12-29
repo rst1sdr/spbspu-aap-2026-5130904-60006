@@ -1,16 +1,15 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-#include "../common/shape.hpp"
+#include "shape.hpp"
 
 namespace belova {
-  class Ellipse: public Shape {
+  class Rectangle: public Shape {
   public:
-    Ellipse(double radius_x, double radius_y, const point_t &center);
+    Rectangle(double width, double height, const point_t &center);
     point_t getCenter() const;
     double getArea() const override;
     Shape *clone() const override;
-
     rectangle_t getFrameRect() const override;
 
     void move(const point_t &point) override;
@@ -19,8 +18,8 @@ namespace belova {
     void scale(double coefficient) override;
 
   private:
-    double radius_x_;
-    double radius_y_;
+    double width_;
+    double height_;
     point_t center_;
   };
 }
